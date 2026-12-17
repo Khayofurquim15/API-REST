@@ -1,4 +1,5 @@
 import express from "express";
+import PublicRouter from "./routes/public.js";
 
 /* Metodos HTTP
 
@@ -10,12 +11,11 @@ Delete - Deletar
 
 */
 
-const app = express(); // chama o express
+const app = express(); // chama o express 
+app.use(express.json()); // permite o uso do json com express
 
 const PORT = 3000; // valor da porta local
 
 app.listen(PORT, ()=> console.log(`O servidor está rodando na porta ${PORT} `)); // se estiver ok, roda assim que inicializado
 
-app.get('/cadastro', (req, res)=> {
-    res.send('tudo ok')
-});
+app.use('/', PublicRouter)
