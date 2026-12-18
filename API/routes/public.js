@@ -1,10 +1,11 @@
 import express from "express";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
-const prisma = new PrismaClient()
-
+const prisma = new PrismaClient() // puxa o bd atraves do prisma
 const router = express.Router(); // rotas
+const JWT_SECRET = process.env.JWT_SECRET // acessa a key do jwt no env
 
 // ROTA DE CADASTRO
 
@@ -57,9 +58,13 @@ router.post('/login', async (req, res)=> {
             return res.status(400).send('Senha incorreta, Tente novamente.')
         }
 
-        // gerer o token JWT
+        // O token JWT
 
-        res.send('Senha correta, Usuario encontrado!')
+        // Gera o token
+        const token = jwt.sign({ id: user.id } , JWT_SECRET, { expiresIn: '1m' })
+
+        // res.send('Senha correta, Usuario encontrado!')
+        res.status(200).json(token)
 
     } catch(erro){
         console.log('Erro no servidor', erro)
