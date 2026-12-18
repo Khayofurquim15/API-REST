@@ -7,6 +7,7 @@ const prisma = new PrismaClient() // puxa o bd atraves do prisma
 const router = express.Router(); // rotas
 const JWT_SECRET = process.env.JWT_SECRET // acessa a key do jwt no env
 
+
 // ROTA DE CADASTRO
 
 router.post('/cadastro', async (req, res)=> {
@@ -60,8 +61,8 @@ router.post('/login', async (req, res)=> {
 
         // O token JWT
 
-        // Gera o token
-        const token = jwt.sign({ id: user.id } , JWT_SECRET, { expiresIn: '1m' })
+        // Gera o token // expireIn é a data q exipra o token
+        const token = jwt.sign({ id: user.id } , JWT_SECRET, { expiresIn: '2d' })
 
         // res.send('Senha correta, Usuario encontrado!')
         res.status(200).json(token)
