@@ -32,4 +32,40 @@ router.post('/cadastro', async (req, res)=> {
     }
 });
 
+
+// ROTA DE LOGIN
+
+router.post('/login', async (req, res)=> {
+    
+    try{
+        const userInfo = req.body; 
+
+        // procura pelo usuario no banco de dados
+        const user = await prisma.user.findUnique({ 
+            where: { email: userInfo.email },
+        })
+
+        // Verifica se o usuario existe
+        if(!user){
+            return res.status(404).json( {message: 'Usuario não encontrado, crie uma conta'} )
+        }
+
+        // compara a senha do banco com a digitada
+        const isMatch = await bcrypt.compare(userInfo.password, user.password)
+
+        if(!isMatch){
+            return res.status(400).send('Senha incorreta, Tente novamente.')
+        }
+
+        // gerer o token JWT
+
+        res.send('Senha correta, Usuario encontrado!')
+
+    } catch(erro){
+        console.log('Erro no servidor', erro)
+        res.send('Erro no servidor! Tente novamente...')
+    } 
+
+});
+
 export default router;
